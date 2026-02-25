@@ -1,0 +1,78 @@
+/* Design Tokens from ui-reference.json */
+:root {
+  /* Colors */
+  --color-primary: #6c63ff;
+  --color-bg-dark: #1a1a2e;
+  --color-bg-light: #f5f5fa;
+  --color-card-bg: #ffffff;
+  --color-text-primary: #1a1a2e;
+  --color-text-secondary: #8e8ea0;
+  --color-text-on-dark: #ffffff;
+  --color-accent: #e91e8c;
+  --color-success: #4caf50;
+  --color-progress-track: #e8e8f0;
+  --color-error: #ff6b6b;
+
+  /* Typography */
+  --font-family: "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-size-heading: 28px;
+  --font-size-subheading: 18px;
+  --font-size-body: 15px;
+  --font-size-caption: 12px;
+  --font-size-label: 14px;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-xxl: 24px;
+  --space-xxxl: 40px;
+
+  /* Border Radius */
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius-large: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-fab: 0 6px 16px rgba(108, 99, 255, 0.4);
+
+  /* Sidebar */
+  --sidebar-width: 280px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-light);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  outline: none;
+}

@@ -1,0 +1,386 @@
+{
+  "app": {
+    "name": "TaskManager",
+    "platform": "mobile",
+    "screens": [
+      {
+        "id": "sidebar_profile",
+        "type": "drawer",
+        "theme": "dark",
+        "backgroundColor": "#1A1A2E",
+        "layout": {
+          "direction": "column",
+          "padding": { "top": 60, "horizontal": 24, "bottom": 24 },
+          "justifyContent": "space-between"
+        },
+        "children": [
+          {
+            "id": "profile_section",
+            "type": "container",
+            "layout": { "direction": "column", "alignItems": "center", "gap": 12 },
+            "children": [
+              {
+                "type": "avatar",
+                "size": 80,
+                "shape": "circle",
+                "border": { "width": 2, "color": "#6C63FF" },
+                "imageUrl": "avatar_joy.png"
+              },
+              {
+                "type": "text",
+                "content": "Joy\nMitchell",
+                "style": {
+                  "fontSize": 24,
+                  "fontWeight": "bold",
+                  "color": "#FFFFFF",
+                  "textAlign": "center",
+                  "lineHeight": 1.3
+                }
+              }
+            ]
+          },
+          {
+            "id": "navigation_menu",
+            "type": "container",
+            "layout": { "direction": "column", "gap": 8, "marginTop": 40 },
+            "children": [
+              {
+                "type": "menuItem",
+                "icon": "template",
+                "label": "Templates",
+                "style": { "color": "#8E8EA0", "fontSize": 16, "padding": { "vertical": 12 } }
+              },
+              {
+                "type": "menuItem",
+                "icon": "category",
+                "label": "Categories",
+                "style": { "color": "#8E8EA0", "fontSize": 16, "padding": { "vertical": 12 } }
+              },
+              {
+                "type": "menuItem",
+                "icon": "analytics",
+                "label": "Analytics",
+                "style": { "color": "#8E8EA0", "fontSize": 16, "padding": { "vertical": 12 } }
+              },
+              {
+                "type": "menuItem",
+                "icon": "settings",
+                "label": "Settings",
+                "style": { "color": "#8E8EA0", "fontSize": 16, "padding": { "vertical": 12 } }
+              }
+            ]
+          },
+          {
+            "id": "consistency_chart",
+            "type": "container",
+            "layout": { "direction": "column", "gap": 8, "marginTop": "auto" },
+            "children": [
+              {
+                "type": "text",
+                "content": "Consistency",
+                "style": { "fontSize": 14, "color": "#8E8EA0", "textAlign": "center" }
+              },
+              {
+                "type": "lineChart",
+                "height": 80,
+                "lineColor": "#6C63FF",
+                "fillGradient": { "from": "rgba(108,99,255,0.3)", "to": "transparent" },
+                "showDots": false,
+                "showAxes": false,
+                "data": [20, 45, 30, 60, 40, 70, 55, 80, 65, 90]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "main_task_screen",
+        "type": "screen",
+        "theme": "light",
+        "backgroundColor": "#F5F5FA",
+        "layout": {
+          "direction": "column",
+          "padding": { "top": 60, "horizontal": 20, "bottom": 24 }
+        },
+        "children": [
+          {
+            "id": "greeting_header",
+            "type": "container",
+            "layout": { "direction": "column", "gap": 4, "marginBottom": 24 },
+            "children": [
+              {
+                "type": "text",
+                "content": "What's up, Joy!",
+                "style": {
+                  "fontSize": 28,
+                  "fontWeight": "bold",
+                  "color": "#1A1A2E"
+                }
+              }
+            ]
+          },
+          {
+            "id": "categories_section",
+            "type": "container",
+            "layout": { "direction": "column", "gap": 12, "marginBottom": 28 },
+            "children": [
+              {
+                "type": "text",
+                "content": "CATEGORIES",
+                "style": {
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "color": "#8E8EA0",
+                  "letterSpacing": 1.2,
+                  "textTransform": "uppercase"
+                }
+              },
+              {
+                "type": "container",
+                "layout": { "direction": "row", "gap": 16 },
+                "children": [
+                  {
+                    "type": "categoryCard",
+                    "flex": 1,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 16,
+                      "padding": 20,
+                      "shadow": {
+                        "color": "rgba(0,0,0,0.06)",
+                        "offset": { "x": 0, "y": 4 },
+                        "blur": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "content": "85 tasks",
+                        "style": { "fontSize": 12, "color": "#8E8EA0" }
+                      },
+                      {
+                        "type": "text",
+                        "content": "Business",
+                        "style": { "fontSize": 18, "fontWeight": "bold", "color": "#1A1A2E" }
+                      },
+                      {
+                        "type": "progressBar",
+                        "value": 0.65,
+                        "height": 4,
+                        "trackColor": "#E8E8F0",
+                        "fillColor": "#6C63FF",
+                        "borderRadius": 2
+                      }
+                    ]
+                  },
+                  {
+                    "type": "categoryCard",
+                    "flex": 1,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 16,
+                      "padding": 20,
+                      "shadow": {
+                        "color": "rgba(0,0,0,0.06)",
+                        "offset": { "x": 0, "y": 4 },
+                        "blur": 12
+                      }
+                    },
+                    "children": [
+                      {
+                        "type": "text",
+                        "content": "12 tasks",
+                        "style": { "fontSize": 12, "color": "#8E8EA0" }
+                      },
+                      {
+                        "type": "text",
+                        "content": "Personal",
+                        "style": { "fontSize": 18, "fontWeight": "bold", "color": "#1A1A2E" }
+                      },
+                      {
+                        "type": "progressBar",
+                        "value": 0.4,
+                        "height": 4,
+                        "trackColor": "#E8E8F0",
+                        "fillColor": "#6C63FF",
+                        "borderRadius": 2
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "todays_tasks_section",
+            "type": "container",
+            "layout": { "direction": "column", "gap": 12 },
+            "children": [
+              {
+                "type": "text",
+                "content": "TODAY'S TASKS",
+                "style": {
+                  "fontSize": 12,
+                  "fontWeight": "600",
+                  "color": "#8E8EA0",
+                  "letterSpacing": 1.2,
+                  "textTransform": "uppercase"
+                }
+              },
+              {
+                "type": "taskList",
+                "layout": { "direction": "column", "gap": 10 },
+                "items": [
+                  {
+                    "type": "taskItem",
+                    "title": "Daily meeting with team",
+                    "completed": true,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 12,
+                      "padding": { "horizontal": 16, "vertical": 14 }
+                    },
+                    "checkbox": {
+                      "shape": "circle",
+                      "size": 24,
+                      "checkedColor": "#6C63FF",
+                      "uncheckedBorderColor": "#D0D0D8"
+                    },
+                    "textStyle": {
+                      "fontSize": 15,
+                      "color": "#1A1A2E",
+                      "completedStyle": { "textDecoration": "line-through", "color": "#8E8EA0" }
+                    }
+                  },
+                  {
+                    "type": "taskItem",
+                    "title": "Pay for rent",
+                    "completed": true,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 12,
+                      "padding": { "horizontal": 16, "vertical": 14 }
+                    },
+                    "checkbox": {
+                      "shape": "circle",
+                      "size": 24,
+                      "checkedColor": "#6C63FF",
+                      "uncheckedBorderColor": "#D0D0D8"
+                    },
+                    "textStyle": {
+                      "fontSize": 15,
+                      "color": "#1A1A2E",
+                      "completedStyle": { "textDecoration": "line-through", "color": "#8E8EA0" }
+                    }
+                  },
+                  {
+                    "type": "taskItem",
+                    "title": "Check emails",
+                    "completed": false,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 12,
+                      "padding": { "horizontal": 16, "vertical": 14 }
+                    },
+                    "checkbox": {
+                      "shape": "circle",
+                      "size": 24,
+                      "checkedColor": "#6C63FF",
+                      "uncheckedBorderColor": "#D0D0D8"
+                    },
+                    "textStyle": { "fontSize": 15, "color": "#1A1A2E" }
+                  },
+                  {
+                    "type": "taskItem",
+                    "title": "Lunch with Emma",
+                    "completed": false,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 12,
+                      "padding": { "horizontal": 16, "vertical": 14 }
+                    },
+                    "checkbox": {
+                      "shape": "circle",
+                      "size": 24,
+                      "checkedColor": "#6C63FF",
+                      "uncheckedBorderColor": "#D0D0D8"
+                    },
+                    "textStyle": { "fontSize": 15, "color": "#1A1A2E" }
+                  },
+                  {
+                    "type": "taskItem",
+                    "title": "Meditation",
+                    "completed": false,
+                    "style": {
+                      "backgroundColor": "#FFFFFF",
+                      "borderRadius": 12,
+                      "padding": { "horizontal": 16, "vertical": 14 }
+                    },
+                    "checkbox": {
+                      "shape": "circle",
+                      "size": 24,
+                      "checkedColor": "#6C63FF",
+                      "uncheckedBorderColor": "#D0D0D8"
+                    },
+                    "textStyle": { "fontSize": 15, "color": "#1A1A2E" }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "floatingActionButton": {
+          "position": { "bottom": 24, "right": 20 },
+          "size": 56,
+          "backgroundColor": "#6C63FF",
+          "icon": "plus",
+          "iconColor": "#FFFFFF",
+          "iconSize": 24,
+          "borderRadius": 28,
+          "shadow": { "color": "rgba(108,99,255,0.4)", "offset": { "x": 0, "y": 6 }, "blur": 16 }
+        }
+      }
+    ],
+    "designTokens": {
+      "colors": {
+        "primary": "#6C63FF",
+        "backgroundDark": "#1A1A2E",
+        "backgroundLight": "#F5F5FA",
+        "cardBackground": "#FFFFFF",
+        "textPrimary": "#1A1A2E",
+        "textSecondary": "#8E8EA0",
+        "textOnDark": "#FFFFFF",
+        "accent": "#E91E8C",
+        "success": "#4CAF50",
+        "progressTrack": "#E8E8F0"
+      },
+      "typography": {
+        "fontFamily": "Inter, SF Pro Display, system-ui, sans-serif",
+        "heading": { "fontSize": 28, "fontWeight": "bold", "lineHeight": 1.2 },
+        "subheading": { "fontSize": 18, "fontWeight": "bold", "lineHeight": 1.3 },
+        "body": { "fontSize": 15, "fontWeight": "normal", "lineHeight": 1.5 },
+        "caption": { "fontSize": 12, "fontWeight": "600", "lineHeight": 1.4, "letterSpacing": 1.2 },
+        "label": { "fontSize": 14, "fontWeight": "normal", "lineHeight": 1.4 }
+      },
+      "spacing": {
+        "xs": 4,
+        "sm": 8,
+        "md": 12,
+        "lg": 16,
+        "xl": 20,
+        "xxl": 24,
+        "xxxl": 40
+      },
+      "borderRadius": {
+        "small": 8,
+        "medium": 12,
+        "large": 16,
+        "full": 9999
+      },
+      "shadows": {
+        "card": { "color": "rgba(0,0,0,0.06)", "offset": { "x": 0, "y": 4 }, "blur": 12 },
+        "fab": { "color": "rgba(108,99,255,0.4)", "offset": { "x": 0, "y": 6 }, "blur": 16 }
+      }
+    }
+  }
+}
